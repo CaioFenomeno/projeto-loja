@@ -1,36 +1,30 @@
-import React, { useState } from "react";
+import React from "react";
+import styled from "styled-components";
 import CardProduto from "./components/CardProduto";
 
+const produtos = [
+  { nome: "Camisa", preco: 59.9 },
+  { nome: "Calça", preco: 120.0 },
+  { nome: "Tênis", preco: 250.5 },
+  { nome: "Boné", preco: 39.9 },
+];
+
 function App() {
-  const  [adicionado, setAdicionado] =  useState(false);
-
   return (
-    <div style={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      height: "100vh"
-    }}>
-
-      <CardProduto
-        nome="Tênis de Corrida"
-        preco={299.99}
-        adicionado={adicionado}
-        />
-
-        <button
-        style={{
-          marginLeft: "20px",
-          padding: "10px 20px",
-          cursor: "pointer"
-        }}
-        onClick={() => setAdicionado(!adicionado)}
-        >
-          {adicionado ? "Remover do carrinho" : "Adicionar ao carrinho"}
-        </button>
-    </div>
+    <Container>
+      {produtos.map((produto, index) => (
+        <CardProduto key={index} nome={produto.nome} preco={produto.preco} />
+      ))}
+    </Container>
   );
 }
 
+const Container = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+  gap: 10px;
+`;
+
 export default App;
-        
